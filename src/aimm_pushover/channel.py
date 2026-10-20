@@ -156,6 +156,22 @@ class PushoverNotificationConfig(PushNotificationConfig):
             },
         }
 
+    @classmethod
+    def configure_tools(
+        cls: Type["PushoverNotificationConfig"], provider: str
+    ) -> List[Dict[str, Any]]:
+        """The tools of aimm's configure chat: check a user key, send a test notification."""
+        from .configure import tools
+
+        return tools(provider)
+
+    @classmethod
+    def playbook(cls: Type["PushoverNotificationConfig"], kind: str) -> str:
+        """What the configure chat's playbook says about setting up Pushover."""
+        from .configure import playbook
+
+        return playbook(kind)
+
     def send_message(
         self: "PushoverNotificationConfig",
         title: str,
