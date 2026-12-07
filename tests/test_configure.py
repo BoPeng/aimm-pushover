@@ -160,8 +160,8 @@ async def test_the_configure_chat_runs_the_tools(
     validate.responses.append(FakeResponse())
     assert (await tools.call("pushover.send_test", {}))["sent"] is True
     assert validate.posts[1]["url"].endswith("/messages.json")
-    # declined: nothing is sent
-    assert (await configure.ConfigTools(path).call("pushover.send_test", {}))["declined"]
+    # not confirmed: nothing is sent
+    assert (await configure.ConfigTools(path).call("pushover.send_test", {}))["confirm_required"]
     assert len(validate.posts) == 2
 
     guide = tools.guide("notification")

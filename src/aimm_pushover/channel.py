@@ -7,7 +7,7 @@ from logging import Logger
 from typing import Any, ClassVar, Dict, List, Mapping, Type
 
 import requests  # type: ignore
-from ai_marketplace_monitor.notification import (
+from aimm_core.notification import (
     CHANNEL,
     RECIPIENT,
     PushNotificationConfig,
@@ -15,7 +15,7 @@ from ai_marketplace_monitor.notification import (
 )
 
 API_URL = "https://api.pushover.net/1/messages.json"
-PROJECT_URL = "https://github.com/BoPeng/ai-marketplace-monitor"
+PROJECT_URL = "https://github.com/BoPeng/aimm-core"
 # Pushover's limits, in characters
 MAX_MESSAGE_LENGTH = 1024
 MAX_TITLE_LENGTH = 250
