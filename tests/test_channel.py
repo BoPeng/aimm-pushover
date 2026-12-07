@@ -6,13 +6,13 @@ import logging
 from typing import Any, List
 
 import pytest
-from ai_marketplace_monitor.ai import AIResponse
-from ai_marketplace_monitor.channels import notification_section, supported_channels
-from ai_marketplace_monitor.digest import Digest, DigestListing, ItemDigest
-from ai_marketplace_monitor.listing import Listing
-from ai_marketplace_monitor.notification import NotificationStatus
-from ai_marketplace_monitor.testing import demo_listing
-from ai_marketplace_monitor.utils import is_sensitive_key
+from aimm_core.ai import AIResponse
+from aimm_core.channels import notification_section, supported_channels
+from aimm_core.digest import Digest, DigestListing, ItemDigest
+from aimm_core.listing import Listing
+from aimm_core.notification import NotificationStatus
+from aimm_core.testing import demo_listing
+from aimm_core.utils import is_sensitive_key
 
 from aimm_pushover import PushoverError, PushoverNotificationConfig
 from aimm_pushover.channel import (
@@ -126,7 +126,7 @@ def test_a_markdown_message(pushover: FakePushover) -> None:
     assert "Fast &amp; light." in data["message"]
     assert "<b>AI</b>: A good deal." in data["message"]
     assert data["message"].endswith(
-        'Sent by <a href="https://github.com/BoPeng/ai-marketplace-monitor">AI Marketplace Monitor</a>'
+        'Sent by <a href="https://github.com/BoPeng/aimm-core">AI Marketplace Monitor</a>'
     )
     # tapping the notification opens the first listing, without the search's query
     assert data["url"] == "https://demo.example/item/1"
@@ -140,7 +140,7 @@ def test_a_plain_text_message(pushover: FakePushover) -> None:
     data = pushover.messages[0]
     assert "html" not in data
     assert "A <b> bike" in data["message"]
-    assert data["message"].endswith("Sent by https://github.com/BoPeng/ai-marketplace-monitor")
+    assert data["message"].endswith("Sent by https://github.com/BoPeng/aimm-core")
 
 
 def test_a_long_message_is_sent_in_parts_of_whole_listings(pushover: FakePushover) -> None:
