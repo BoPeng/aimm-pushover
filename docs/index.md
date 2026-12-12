@@ -15,4 +15,4 @@ pip install aimm-pushover
 
 ## What it provides
 
-- [Notification channel](notification.md): how to set it up and its options
+- [Notification channel](notification.md): get alerts through Pushover: setting up Pushover, the configuration options, and what you receive
