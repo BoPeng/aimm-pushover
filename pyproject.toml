@@ -1,6 +1,6 @@
 [project]
 name = "aimm-pushover"
-version = "0.1.0"
+version = "0.1.1"
 description = "Pushover notifications for AI Marketplace Monitor"
 readme = "README.md"
 authors = [{ name = "Bo Peng", email = "ben.bob@gmail.com" }]
@@ -16,6 +16,7 @@ dependencies = ["aimm-core>=0.1.0,<1", "requests>=2.30.0"]
 
 [project.urls]
 Homepage = "https://github.com/BoPeng/aimm-pushover"
+Documentation = "https://ai-marketplace-monitor.readthedocs.io/en/latest/modular/aimm-pushover/index.html"
 
 [project.entry-points."aimm_core.notification"]
 pushover = "aimm_pushover:PushoverNotificationConfig"
